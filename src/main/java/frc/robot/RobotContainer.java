@@ -7,8 +7,6 @@ package frc.robot;
 import frc.robot.Constants.OperatorConstants;
 import frc.robot.commands.Autos;
 import frc.robot.subsystems.ExampleSubsystem;
-import frc.robot.subsystems.SketchyDriveSubsytemRight;
-import frc.robot.subsystems.SketchyDriveSubsystemLeft;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
@@ -22,10 +20,6 @@ import edu.wpi.first.wpilibj2.command.button.Trigger;
 public class RobotContainer {
   // The robot's subsystems and commands are defined here...
   private final ExampleSubsystem m_exampleSubsystem = new ExampleSubsystem();
-  private final SketchyDriveSubsystemLeft topLeftSystem = new SketchyDriveSubsystemLeft();
-  private final SketchyDriveSubsystemLeft bottomLeftSystem = new SketchyDriveSubsystemLeft();
-  private final SketchyDriveSubsytemRight topRightSystem = new SketchyDriveSubsytemRight();
-  private final SketchyDriveSubsytemRight bottomRightSystem = new SketchyDriveSubsytemRight(); 
   // Replace with CommandPS4Controller or CommandJoystick if needed
   private final CommandXboxController m_driverController =
       new CommandXboxController(OperatorConstants.kDriverControllerPort);
@@ -34,18 +28,6 @@ public class RobotContainer {
   public RobotContainer() {
     // Configure the trigger bindings
     configureBindings();
-    m_driverController.rightTrigger().onTrue(topRightSystem.rightSystemDrive()); // hopefully this nonsense works
-    m_driverController.rightTrigger().onTrue(bottomRightSystem.rightSystemDrive());
-    m_driverController.rightBumper().onTrue(topRightSystem.rightSystemReverse());
-    m_driverController.rightBumper().onTrue(bottomRightSystem.rightSystemReverse());
-    m_driverController.leftTrigger().onTrue(topLeftSystem.leftSystemDrive());
-    m_driverController.leftTrigger().onTrue(bottomLeftSystem.leftSystemDrive());
-    m_driverController.leftBumper().onTrue(topLeftSystem.leftSystemReverse());
-    m_driverController.leftBumper().onTrue(bottomLeftSystem.leftSystemReverse());
-    m_driverController.a().onTrue(bottomLeftSystem.systemStop());
-    m_driverController.a().onTrue(topLeftSystem.systemStop());
-    m_driverController.a().onTrue(topRightSystem.systemStop());
-    m_driverController.a().onTrue(bottomRightSystem.systemStop());
   }
 
   /**
@@ -58,19 +40,6 @@ public class RobotContainer {
    * joysticks}.
    */
   private void configureBindings() {
-    m_driverController.rightTrigger().onTrue(topRightSystem.rightSystemDrive());
-    m_driverController.rightTrigger().onTrue(bottomRightSystem.rightSystemDrive());
-    m_driverController.rightBumper().onTrue(topRightSystem.rightSystemReverse());
-    m_driverController.rightBumper().onTrue(bottomRightSystem.rightSystemReverse());
-    m_driverController.leftTrigger().onTrue(topLeftSystem.leftSystemDrive());
-    m_driverController.leftTrigger().onTrue(bottomLeftSystem.leftSystemDrive());
-    m_driverController.leftBumper().onTrue(topLeftSystem.leftSystemReverse());
-    m_driverController.leftBumper().onTrue(bottomLeftSystem.leftSystemReverse());
-    m_driverController.a().onTrue(bottomLeftSystem.systemStop());
-    m_driverController.a().onTrue(topLeftSystem.systemStop());
-    m_driverController.a().onTrue(topRightSystem.systemStop());
-    m_driverController.a().onTrue(bottomRightSystem.systemStop());
-
   }
 
   /**
