@@ -35,8 +35,8 @@ public class CustomExampleSparkMAXSubsystem extends SubsystemBase {
     public Command exampleSparkMaxMethodRotate() { // This Method will demonstrate a subsystem that rotates to a certain point.
         return runOnce(
                 () -> {
-                    m_controller.setSetpoint(
-                            50.0 / 360.0, // We have to do division because the normal type for this is in rotations, so we need to turn it into degrees, also the .0 is there because FLOATS SUCK
+                    m_controller.setSetpoint( // We are also going to use the variable trick here so it is easy to change and so w can feed a sensors data into it if needed.
+                            Constants.ExampleConstants.exampleTurnNumber / 360.0, // We have to do division because the normal type for this is in rotations, so we need to turn it into degrees, also the .0 is there because FLOATS SUCK
                             ControlType.kPosition
                     );
 
